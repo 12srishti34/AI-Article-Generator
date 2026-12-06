@@ -1,66 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>AI Article Generator</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 20px;
-        }
-
-        input {
-            width: 70%;
-            padding: 12px;
-            font-size: 16px;
-        }
-
-        button {
-            padding: 12px 20px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-
-        button:disabled {
-            cursor: not-allowed;
-            opacity: 0.6;
-        }
-
-        #result {
-            margin-top: 25px;
-            white-space: pre-wrap;
-            line-height: 1.6;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <h1>AI Article Generator</h1>
+    <div class="container">
 
-    <input
-        id="topic"
-        type="text"
-        placeholder="Enter article topic"
-    >
+        <div class="top-label">AI POWERED WRITING TOOL</div>
 
-    <button id="generateBtn" onclick="generateArticle()">
-        Generate
-    </button>
+        <h1>Ask AI what's <span>Trendy Topic</span></h1>
 
-    <div id="result"></div>
+        <p class="subtitle">
+            Generate informative articles on any topic with the help
+            of artificial intelligence. Just enter your topic and let
+            AI do the writing.
+        </p>
+
+        <div class="generator-box">
+
+            <label for="topic">What would you like to write about?</label>
+
+            <div class="input-group">
+
+                <input id="topic" type="text" placeholder="e.g. Benefits of Artificial Intelligence">
+
+                <button id="generateBtn" onclick="generateArticle()">
+                    Generate Article
+                </button>
+
+            </div>
+
+            <div id="result"></div>
+
+        </div>
+
+        <p class="footer-note">
+            Powered by n8n automation and Groq AI
+        </p>
+
+    </div>
+
 
     <script>
+
         const WEBHOOK_URL = "YOUR_N8N_WEBHOOK_URL";
 
         async function generateArticle() {
 
             const topic = document.getElementById("topic").value.trim();
+
             const result = document.getElementById("result");
+
             const button = document.getElementById("generateBtn");
 
             if (!topic) {
@@ -75,17 +73,23 @@
             }
 
             button.disabled = true;
+
             result.textContent = "Generating article...";
 
             try {
+
                 const response = await fetch(WEBHOOK_URL, {
+
                     method: "POST",
+
                     headers: {
                         "Content-Type": "application/json"
                     },
+
                     body: JSON.stringify({
                         topic: topic
                     })
+
                 });
 
                 if (!response.ok) {
@@ -93,16 +97,24 @@
                 }
 
                 const data = await response.text();
+
                 result.textContent = data;
 
             } catch (error) {
+
                 result.textContent =
                     "Something went wrong. Please check your webhook connection.";
+
             } finally {
+
                 button.disabled = false;
+
             }
+
         }
+
     </script>
 
 </body>
+
 </html>
