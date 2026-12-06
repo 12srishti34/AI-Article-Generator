@@ -100,7 +100,7 @@ Enter a topic and click the Generate button.
 
 ### 📸 Project Preview
 
-![AI Article Generator Website](screenshots/website-preview.png)
+![AI Article Generator Website](Screenshots/article.png.png)
 
 ## Author
 
